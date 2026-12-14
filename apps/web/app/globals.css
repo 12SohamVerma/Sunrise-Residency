@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * SocietyOS design tokens. The product is light-surfaced (white / cool grey content)
+ * with a deep navy sidebar and an electric-blue → violet brand gradient.
+ */
+:root {
+  --background: 225 33% 97%;
+  --foreground: 228 45% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 228 45% 12%;
+  --primary: 226 88% 58%;
+  --primary-foreground: 0 0% 100%;
+  --violet: 258 85% 62%;
+  --secondary: 226 40% 95%;
+  --secondary-foreground: 228 45% 18%;
+  --muted: 225 30% 95%;
+  --muted-foreground: 226 14% 46%;
+  --accent: 226 60% 96%;
+  --accent-foreground: 226 70% 38%;
+  --destructive: 352 78% 54%;
+  --destructive-foreground: 0 0% 100%;
+  --success: 152 62% 38%;
+  --success-foreground: 0 0% 100%;
+  --warning: 32 95% 48%;
+  --warning-foreground: 0 0% 100%;
+  --border: 226 28% 90%;
+  --input: 226 26% 87%;
+  --ring: 226 88% 58%;
+  --radius: 0.875rem;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+/*
+ * Bebas Neue ships a single (400) weight and is all-caps: never synthesize bold, and
+ * open the tracking slightly so headings stay crisp at every size.
+ */
+.font-display {
+  font-weight: 400 !important;
+  letter-spacing: 0.025em !important;
+  line-height: 1.05;
+}
+
+@layer components {
+  /* Frosted glass over photography. */
+  .glass {
+    @apply border border-white/25 bg-white/15 backdrop-blur-xl;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 32px -12px rgba(7, 11, 31, 0.45);
+  }
+  .glass-strong {
+    @apply border border-white/60 bg-white/75 shadow-depth backdrop-blur-xl;
+  }
+  .glass-dark {
+    @apply border border-white/10 bg-navy-900/45 backdrop-blur-xl;
+  }
+
+  /* Standard content surface. */
+  .surface {
+    @apply rounded-2xl border border-border/70 bg-card shadow-soft;
+  }
+
+  .text-gradient {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  /* Photo overlay that keeps white text readable on any part of the image. */
+  .photo-scrim {
+    background: linear-gradient(100deg, rgba(7, 11, 31, 0.86) 0%, rgba(11, 17, 48, 0.62) 42%, rgba(11, 17, 48, 0.12) 100%);
+  }
+  .photo-scrim-bottom {
+    background: linear-gradient(180deg, rgba(7, 11, 31, 0) 30%, rgba(7, 11, 31, 0.85) 100%);
+  }
+
+  .native-select {
+    @apply flex h-11 w-full appearance-none rounded-xl border border-input bg-white px-3.5 text-sm shadow-sm transition-colors focus-visible:border-primary/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

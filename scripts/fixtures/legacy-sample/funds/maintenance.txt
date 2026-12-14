@@ -1,0 +1,8 @@
+---
+Owner Name: Priya Sharma
+Phone: 9876543210
+Email: priya@gmail.com
+Block: A
+Room: 101
+Amount: Rs.2000
+---
