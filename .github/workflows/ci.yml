@@ -44,10 +44,10 @@ jobs:
 
       - run: npm run build:shared
 
-      - run: npm run typecheck
-
       - name: Generate Prisma client
         run: npm run db:generate
+
+      - run: npm run typecheck
 
       - run: npm run test -w apps/api
 
